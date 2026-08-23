@@ -89,6 +89,8 @@ section {
   align-items: center;
   /* Ambient Shadow */
   box-shadow: 0 40px 60px rgba(28, 28, 25, 0.06);
+  will-change: transform, background;
+  contain: layout style;
 }
 
 /* Signature Textures - Linear Gradients */

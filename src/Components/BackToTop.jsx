@@ -38,7 +38,6 @@ const BackToTop = () => {
                     width: 50px;
                     height: 50px;
                     background: rgba(255, 255, 255, 0.4);
-                    backdrop-filter: blur(12px);
                     color: var(--primary);
                     border: 1px solid var(--outline-variant);
                     border-radius: 100px;

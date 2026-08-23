@@ -6,10 +6,12 @@ const WorkSlideShow = () => {
     return (
         <section className="hero-section" id="home">
             <div className="hero-background">
-                <img 
-                    src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2000&auto=format&fit=crop" 
-                    alt="Hands planting a sapling" 
+                <img
+                    src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2000&auto=format&fit=crop"
+                    alt="Hands planting a sapling"
                     className="hero-bg-img"
+                    loading="lazy"
+                    decoding="async"
                 />
                 <div className="hero-overlay"></div>
             </div>
@@ -87,8 +89,6 @@ const WorkSlideShow = () => {
                     align-items: center;
                     gap: 8px;
                     background: rgba(255, 255, 255, 0.15);
-                    backdrop-filter: blur(8px);
-                    -webkit-backdrop-filter: blur(8px);
                     border: 1px solid rgba(255, 255, 255, 0.2);
                     color: white;
                     padding: 6px 16px;
@@ -149,8 +149,6 @@ const WorkSlideShow = () => {
                 
                 .btn-outline-glass {
                     background: rgba(255, 255, 255, 0.1);
-                    backdrop-filter: blur(10px);
-                    -webkit-backdrop-filter: blur(10px);
                     color: white;
                     border: 1px solid rgba(255, 255, 255, 0.3);
                     padding: 1rem 2.2rem;
