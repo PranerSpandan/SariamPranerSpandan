@@ -7,7 +7,7 @@ const Gallery = ({ isHomePage = false }) => {
     const [lightbox, setLightbox] = useState(null)
     const [loading, setLoading] = useState(true)
 
-    const categories = ['All', 'Plantation', 'Sapling Drive', 'Nature Camp', 'Awareness']
+    const categories = ['All', 'Plantation', 'Sapling Drive', 'Nature Camp', 'Awareness', 'Event']
 
     useEffect(() => {
         fetch(`${import.meta.env.BASE_URL}gallery.json`)

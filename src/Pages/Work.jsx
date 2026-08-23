@@ -57,9 +57,23 @@ const Work = () => {
             </div>
 
             {/* Field Photos Gallery via CMS */}
-            <div style={{ marginTop: '5rem' }}>
-                <Gallery />
-            </div>
+            <section className="work-gallery-section">
+                <div className="work-gallery-header">
+                    <span className="section-label">Photo Gallery</span>
+                    <h2>Our Visual Journey</h2>
+                </div>
+                <div className="work-gallery-content">
+                    <Gallery isHomePage={false} />
+                    <div className="work-gallery-see-more">
+                        <Link to="/work" className="btn-secondary">
+                            <span>View Full Gallery</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M5 12h14m-7-7 7 7-7 7"/>
+                            </svg>
+                        </Link>
+                    </div>
+                </div>
+            </section>
 
             <style jsx>{`
                 .page-container {
