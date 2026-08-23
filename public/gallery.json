@@ -207,6 +207,14 @@
       "caption": "5th June 2024",
       "src": "/gallery/AGC_20240605_100121068.jpg",
       "category": "Event"
+    },
+    {
+      "id": 27,
+      "type": "image",
+      "title": "Test Optimization Image",
+      "caption": "Test image for pre-commit optimization hook",
+      "src": "/gallery/test-optimize.jpg",
+      "category": "Event"
     }
   ]
 }
