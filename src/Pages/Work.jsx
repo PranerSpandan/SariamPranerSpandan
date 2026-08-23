@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Gallery from '../Components/Gallery'
 import MovingIcon from '../Components/MovingIcon'
 
