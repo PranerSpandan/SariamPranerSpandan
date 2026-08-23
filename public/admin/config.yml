@@ -9,6 +9,19 @@ public_folder: "/gallery"
 
 site_url: https://pranerspandan.github.io/SariamPranerSpandan
 
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp     # converts every JPG/PNG upload to WebP
+          quality: 85      # good balance of size vs quality
+          width: 2048      # resizes anything larger down to 2048px
+          height: 2048
+        svg:
+          optimize: true   # cleans up SVG uploads too
+      max_file_size: 1024000   # optional: rejects uploads over ~1MB (bytes)
+
 collections:
   - name: "gallery"
     label: "🖼️ Gallery"

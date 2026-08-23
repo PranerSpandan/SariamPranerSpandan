@@ -102,6 +102,35 @@ In the project directory, you can run:
 
 ---
 
+## ⚡ Automated Image Optimization
+
+To maintain optimal performance and reduce bandwidth usage, this repository includes an automated image optimization system that runs before every git commit:
+
+### Features
+- **Automatic WebP Conversion**: All newly staged JPG/PNG images are automatically converted to WebP format
+- **Smart Resizing**: Images larger than 2048px are resized while maintaining aspect ratio
+- **Quality Optimization**: WebP compression at quality 82 for optimal size/quality balance
+- **Gallery JSON Updates**: References in `public/gallery.json` are automatically updated when images are converted
+- **Zero Configuration**: Runs transparently via git pre-commit hook
+
+### How It Works
+1. Stage images for commit: `git add public/gallery/*.jpg`
+2. Commit changes: `git commit -m "Add new gallery images"`
+3. Pre-commit hook automatically:
+   - Processes all staged images in `public/gallery/`
+   - Converts to WebP, resizes if needed, optimizes quality
+   - Updates `public/gallery.json` with new .webp references
+   - Removes original files and stages the optimized versions
+4. Commit proceeds with optimized images
+
+### Technical Implementation
+- **Dependencies**: `sharp` (added as dev dependency)
+- **Script**: `scripts/optimize-images.js` - Node.js image processing pipeline
+- **Hook**: `.git/hooks/pre-commit` - Automatically runs optimization before commits
+- **Configuration**: Based on `public/admin/config.yml` media library settings
+
+---
+
 ## 🌐 SEO & Search Indexing
 
 - **Google Search Console**: Ownership is verified via the `<meta name="google-site-verification" ... />` tag in `index.html`.
