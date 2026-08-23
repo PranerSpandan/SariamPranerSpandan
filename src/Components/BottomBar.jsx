@@ -28,6 +28,17 @@ const BottomBar = () => {
                 </div>
 
                 <div className="footer-links">
+                    <h5 className="footer-title">Gallery</h5>
+                    <ul className="footer-ul">
+                        <li><Link to="/work?filter=Plantation">Tree Plantation</Link></li>
+                        <li><Link to="/work?filter=Nature Camp">Nature Camps</Link></li>
+                        <li><Link to="/work?filter=Sapling Drive">Sapling Drives</Link></li>
+                        <li><Link to="/work?filter=Awareness">Awareness</Link></li>
+                        <li><Link to="/work?filter=Event">Events & Celebration</Link></li>
+                    </ul>
+                </div>
+
+                <div className="footer-links">
                     <h5 className="footer-title">Contact</h5>
                     <p className="footer-info"><b>Main Office:</b> Sariam, Debithakurbari, Jalpaiguri, West Bengal, India , <br></br>PIN-735133 </p>
                     <p className="footer-info"><b>Email:</b> <a href="mailto:pranerspandan@gmail.com">pranerspandan@gmail.com</a></p>
@@ -80,8 +91,8 @@ const BottomBar = () => {
                     max-width: 1400px;
                     margin: 0 auto;
                     display: grid;
-                    grid-template-columns: 2.2fr 1fr 1.5fr 1fr;
-                    gap: 5rem;
+                    grid-template-columns: 2.2fr 1fr 1fr 1.5fr 1fr;
+                    gap: 3.5rem;
                 }
                 .footer-logo {
                     width: clamp(120px, 15vw, 160px);

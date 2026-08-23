@@ -1,13 +1,23 @@
 import React, { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 const Gallery = ({ isHomePage = false }) => {
     const [items, setItems] = useState([])
-    const [filter, setFilter] = useState('All')
+    const [searchParams] = useSearchParams()
+    const urlFilter = searchParams.get('filter')
+    const [filter, setFilter] = useState(urlFilter || 'All')
     const [lightbox, setLightbox] = useState(null)
     const [loading, setLoading] = useState(true)
 
     const categories = ['All', 'Plantation', 'Sapling Drive', 'Nature Camp', 'Awareness', 'Event']
+
+    useEffect(() => {
+        if (urlFilter) {
+            setFilter(urlFilter)
+        } else {
+            setFilter('All')
+        }
+    }, [urlFilter])
 
     useEffect(() => {
         fetch(`${import.meta.env.BASE_URL}gallery.json`)

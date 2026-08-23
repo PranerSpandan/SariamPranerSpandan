@@ -217,10 +217,14 @@ async function main() {
       updateGalleryJson(galleryUpdates);
     }
 
-    // Re-stage the optimized files
+    // Re-stage the optimized files in batches to prevent command line length issues on Windows
     if (optimizedFiles.length > 0) {
       try {
-        execSync(`git add ${optimizedFiles.map(f => `"${f}"`).join(' ')}`, { stdio: 'inherit' });
+        const batchSize = 30;
+        for (let i = 0; i < optimizedFiles.length; i += batchSize) {
+          const batch = optimizedFiles.slice(i, i + batchSize);
+          execSync(`git add ${batch.map(f => `"${f}"`).join(' ')}`, { stdio: 'inherit' });
+        }
         console.log(`\nRe-staged ${optimizedFiles.length} optimized file(s):`);
         optimizedFiles.forEach(file => console.log(`  - ${file}`));
       } catch (error) {
