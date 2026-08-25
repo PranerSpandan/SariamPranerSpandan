@@ -14,6 +14,31 @@ import Support from './Pages/Support'
 import Privacy from './Pages/Privacy'
 import Terms from './Pages/Terms'
 
+// Sentry test button
+const ErrorButton = () => {
+  return (
+    <button
+      onClick={() => {
+        throw new Error('This is your first error!');
+      }}
+      style={{
+        position: 'fixed',
+        top: '20px',
+        left: '20px',
+        padding: '10px 20px',
+        backgroundColor: '#ff0000',
+        color: 'white',
+        border: 'none',
+        borderRadius: '4px',
+        cursor: 'pointer',
+        zIndex: 1000
+      }}
+    >
+      Break the world (Test Sentry)
+    </button>
+  );
+};
+
 // Helper to scroll to top automatically when navigating between pages
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -28,8 +53,9 @@ const App = () => {
     <Router>
       <ScrollToTop />
       <div>
+        <ErrorButton />
         <NavigationBar />
-        
+
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -40,7 +66,7 @@ const App = () => {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
         </Routes>
-        
+
         <BottomBar/>
         <BackToTop/>
       </div>
