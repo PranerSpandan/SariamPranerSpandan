@@ -18,6 +18,11 @@ dist-ssr
 # But keep the example file
 !.env.example
 
+# Sentry
+.sentryclirc
+sentry.properties
+SENTRY_AUTH_TOKEN
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -9,8 +9,17 @@ export default defineConfig({
     sentryVitePlugin({
       org: "PranerSpandan",
       project: "javascript-react",
-      // Auth token can be set via SENTRY_AUTH_TOKEN environment variable
-      // We'll leave it to be read from env
+      authToken: process.env.SENTRY_AUTH_TOKEN,
+      // Upload source maps during build
+      uploadSourceMaps: true,
+      // Include dist folder in upload
+      include: "./dist",
+      // Disable in development to avoid unnecessary uploads
+      disable: process.env.NODE_ENV === "development",
+      // Set React component names for better stack traces
+      sourceMapUploadOptions: {
+        rewrite: true,
+      },
     }),
   ],
   base: "/SariamPranerSpandan/", // Required for GitHub Pages
