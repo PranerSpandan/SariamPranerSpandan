@@ -33,23 +33,8 @@ if (!fs.existsSync(MEDIA_FOLDER)) {
 // Get list of all files currently staged in git index
 function getStagedFiles() {
   try {
-    // Get all files in the git index (staged for commit)
-    const output = execSync('git ls-files --stage', { encoding: 'utf8' });
-
-    // Parse the output to get file paths
-    // Format: <mode> <object> <stage> <path>
-    const lines = output.trim().split('\n').filter(Boolean);
-    const stagedFiles = [];
-
-    for (const line of lines) {
-      const parts = line.split('\t');
-      if (parts.length >= 2) {
-        const filePath = parts[1];
-        stagedFiles.push(filePath);
-      }
-    }
-
-    return stagedFiles;
+    const output = execSync('git diff --cached --name-only --diff-filter=ACM', { encoding: 'utf8' });
+    return output.trim().split('\n').filter(Boolean);
   } catch (error) {
     console.error('Error getting staged files:', error.message);
     return [];
