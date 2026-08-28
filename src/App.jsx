@@ -53,7 +53,7 @@ const App = () => {
     <Router>
       <ScrollToTop />
       <div>
-        <ErrorButton />
+        {import.meta.env.DEV && <ErrorButton />}
         <NavigationBar />
 
         <Routes>
