@@ -38,12 +38,17 @@ SariamPranerSpandan/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml          # GitHub Actions workflow for automated deployment
+├── docs/
+│   ├── development-work.md     # Summary of recent development work
+│   └── image-optimization-system.md # Details about the automated image optimization system
 ├── public/
 │   ├── gallery.json            # Dynamic gallery data
 │   ├── team.json               # Organization team details
 │   ├── robots.txt              # Search engine crawler directives
 │   ├── sitemap.xml             # XML Sitemap for search indexing
 │   └── .nojekyll               # Bypasses Jekyll processing on GitHub Pages
+├── scripts/
+│   └── optimize-images.js      # Automated image optimization script (runs via pre-commit hook)
 ├── src/
 │   ├── assets/                 # Images, icons, and branding media
 │   ├── Components/             # Reusable UI components (NavBar, BottomBar, VisitorCounter, etc.)
@@ -129,6 +134,27 @@ To maintain optimal performance and reduce bandwidth usage, this repository incl
 - **Hook**: `.git/hooks/pre-commit` - Automatically runs optimization before commits
 - **Configuration**: Based on `public/admin/config.yml` media library settings
 
+## 🐞 Error & Performance Monitoring (Sentry)
+
+This site uses Sentry for error tracking, performance monitoring, and session replay.
+
+### Environment Variables
+- `VITE_SENTRY_DSN`: Your Sentry Data Source Name (already configured in `.env` for development)
+- `SENTRY_AUTH_TOKEN`: Required for source map uploads in production builds (never commit this; see `.gitignore`)
+
+### Features
+- **Error Tracking**: Captures JavaScript errors and exceptions
+- **Performance Monitoring**: Tracks page load times, interactions, and custom traces
+- **Session Replay**: Records user sessions (configurable sampling rates) to help reproduce issues
+
+### Development
+- A test button is available only in development (`import.meta.env.DEV`) to verify error tracking
+- Source map uploads are disabled in development to avoid unnecessary requests
+
+### Production
+- Ensure `SENTRY_AUTH_TOKEN` is set in your CI/CD environment for source map uploads
+- Adjust `replaysSessionSampleRate` in `src/main.jsx` if needed for production volume
+
 ---
 
 ## 🌐 SEO & Search Indexing
@@ -147,6 +173,20 @@ The site is automatically built and published to **GitHub Pages** whenever chang
 To ensure proper deployment:
 1. Go to **Settings > Pages** in the GitHub repository.
 2. Under **Build and deployment > Source**, select **GitHub Actions**.
+
+---
+
+## 📚 Documentation
+
+For detailed information about recent development work, including:
+- Favicon integration
+- Pre-commit hook optimization  
+- Sentry error tracking setup (including Session Replay)
+- Image optimization system internals
+
+Please see the documentation in the [`docs/`](./docs/) directory:
+- [`docs/development-work.md`](./docs/development-work.md) - Summary of all recent development work
+- [`docs/image-optimization-system.md`](./docs/image-optimization-system.md) - Technical details about the automated image optimization system
 
 ---
 
