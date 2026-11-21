@@ -3,48 +3,75 @@
         {
             "name": "Mrs. Moumita Sarkar",
             "role": "President",
-            "photo": ""
+            "photo": "/team/moumita-sarkar.jpg"
         },
         {
             "name": "Mr. Sudip Dutta",
             "role": "Vice President",
-            "photo": ""
+            "photo": "/team/sudip-dutta.jpg"
         },
         {
             "name": "Mr. Bubun Ghosh",
             "role": "Secretary",
-            "photo": ""
+            "photo": "/team/bubun-ghosh.jpg"
         },
         {
             "name": "Mr. Rajesh Barai",
             "role": "Assistant Secretary",
-            "photo": ""
+            "photo": "/team/rajesh-barai.jpg"
         },
         {
             "name": "Mrs. Suchitra Mallick",
             "role": "Treasurer",
-            "photo": ""
+            "photo": "/team/suchitra-mallick.jpg"
         },
         {
             "name": "Mrs. Tulshi Roy",
             "role": "Assistant Treasurer",
-            "photo": ""
+            "photo": "/team/tulshi-roy.jpg"
         },
         {
             "name": "Mr. Abhinendu Roy",
             "role": "Executive Member",
-            "photo": ""
+            "photo": "/team/abhinendu-roy.jpg"
         }
     ],
     "generalMembers": [
-        "Ms. Payel Sarkar",
-        "Mr. Bishal Barman",
-        "Mr. Dipankar Das",
-        "Mr. Souvik Debnath",
-        "Mr. Rajbir Singh",
-        "Ms. Aridra Sarkar",
-        "Mr. Balbir Singh",
-        "Ms. Neha Das",
-        "Mr. Shishadri Majumdar"
+        {
+            "name": "Ms. Payel Sarkar",
+            "photo": "/team/payel-sarkar.jpg"
+        },
+        {
+            "name": "Mr. Bishal Barman",
+            "photo": "/team/bishal-barman.jpg"
+        },
+        {
+            "name": "Mr. Dipankar Das",
+            "photo": "/team/dipankar-das.jpg"
+        },
+        {
+            "name": "Mr. Souvik Debnath",
+            "photo": "/team/souvik-debnath.jpg"
+        },
+        {
+            "name": "Mr. Rajbir Singh",
+            "photo": "/team/rajbir-singh.jpg"
+        },
+        {
+            "name": "Ms. Aridra Sarkar",
+            "photo": "/team/aridra-sarkar.jpg"
+        },
+        {
+            "name": "Mr. Balbir Singh",
+            "photo": "/team/balbir-singh.jpg"
+        },
+        {
+            "name": "Ms. Neha Das",
+            "photo": "/team/neha-das.jpg"
+        },
+        {
+            "name": "Mr. Shishadri Majumdar",
+            "photo": "/team/shishadri-majumdar.jpg"
+        }
     ]
 }

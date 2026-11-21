@@ -69,3 +69,39 @@ collections:
                   - { label: "🏫 Schools", value: Schools }
                   - { label: "👥 Team", value: Team }
                   - { label: "🎉 Event", value: Event }
+
+  - name: "team"
+    label: "👥 Team Members"
+    description: "Manage Governing Body and General Member details and photos."
+    files:
+      - label: "Team Members"
+        name: "team_members"
+        file: "public/team.json"
+        fields:
+          - label: "Governing Body"
+            name: "governingBody"
+            widget: list
+            summary: "{{fields.name}} — {{fields.role}}"
+            fields:
+              - { label: "Name", name: "name", widget: string }
+              - { label: "Role", name: "role", widget: string }
+              - label: "Photo"
+                name: "photo"
+                widget: image
+                media_folder: "/public/team"
+                public_folder: "/team"
+                required: false
+                hint: "Upload member portrait or photo"
+          - label: "General Members"
+            name: "generalMembers"
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: "name", widget: string }
+              - label: "Photo"
+                name: "photo"
+                widget: image
+                media_folder: "/public/team"
+                public_folder: "/team"
+                required: false
+                hint: "Upload member photo"

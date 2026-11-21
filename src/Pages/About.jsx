@@ -17,6 +17,46 @@ const About = () => {
         return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
     };
 
+    const TeamMemberAvatar = ({ photo, name }) => {
+        const [hasError, setHasError] = useState(false);
+        const resolved = resolvePath(photo);
+
+        return (
+            <div className="team-avatar-placeholder">
+                {resolved && !hasError ? (
+                    <img 
+                        src={resolved} 
+                        alt={name} 
+                        loading="lazy" 
+                        onError={() => setHasError(true)} 
+                    />
+                ) : (
+                    <MovingIcon name="user" size={44} color="var(--primary)" strokeWidth={1.5} />
+                )}
+            </div>
+        );
+    };
+
+    const GeneralMemberAvatar = ({ photo, name }) => {
+        const [hasError, setHasError] = useState(false);
+        const resolved = resolvePath(photo);
+
+        return (
+            <div className="member-avatar">
+                {resolved && !hasError ? (
+                    <img 
+                        src={resolved} 
+                        alt={name} 
+                        loading="lazy" 
+                        onError={() => setHasError(true)} 
+                    />
+                ) : (
+                    <MovingIcon name="user" size={18} color="var(--secondary)" strokeWidth={1.5} />
+                )}
+            </div>
+        );
+    };
+
     return (
         <main className="page-container">
             <div className="page-header">
@@ -54,13 +94,7 @@ const About = () => {
                 <div className="team-grid">
                     {teamData.governingBody.map((member, idx) => (
                         <div key={idx} className="team-card">
-                            <div className="team-avatar-placeholder">
-                                {member.photo ? (
-                                    <img src={resolvePath(member.photo)} alt={member.name} />
-                                ) : (
-                                    <MovingIcon name="user" size={40} color="currentColor" strokeWidth={1.5} />
-                                )}
-                            </div>
+                            <TeamMemberAvatar photo={member.photo} name={member.name} />
                             <h3>{member.name}</h3>
                             <p className="team-role">{member.role}</p>
                         </div>
@@ -77,12 +111,18 @@ const About = () => {
                 </div>
                 
                 <div className="members-grid">
-                    {teamData.generalMembers.map((member, idx) => (
-                        <div key={idx} className="member-item">
-                            <MovingIcon name="check" size={20} color="var(--secondary)" strokeWidth={2} />
-                            <span>{member}</span>
-                        </div>
-                    ))}
+                    {teamData.generalMembers.map((member, idx) => {
+                        const isObj = typeof member === 'object' && member !== null;
+                        const name = isObj ? member.name : member;
+                        const photo = isObj ? member.photo : null;
+
+                        return (
+                            <div key={idx} className="member-item">
+                                <GeneralMemberAvatar photo={photo} name={name} />
+                                <span>{name}</span>
+                            </div>
+                        );
+                    })}
                 </div>
             </section>
 
@@ -156,9 +196,9 @@ const About = () => {
                     transform: translateY(-5px);
                 }
                 .team-avatar-placeholder {
-                    width: 80px;
-                    height: 80px;
-                    background: var(--primary-container);
+                    width: 110px;
+                    height: 110px;
+                    background: rgba(30, 81, 40, 0.08);
                     color: var(--primary);
                     border-radius: 50%;
                     display: flex;
@@ -166,43 +206,92 @@ const About = () => {
                     justify-content: center;
                     margin: 0 auto 1.5rem;
                     overflow: hidden;
+                    border: 3px solid #ffffff;
+                    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+                    transition: var(--transition);
+                }
+                .team-card:hover .team-avatar-placeholder {
+                    border-color: var(--secondary);
+                    box-shadow: 0 8px 24px rgba(37, 108, 44, 0.2);
                 }
                 .team-avatar-placeholder img {
                     width: 100%;
                     height: 100%;
                     object-fit: cover;
+                    object-position: center top;
+                    transition: transform 0.4s ease;
+                }
+                .team-card:hover .team-avatar-placeholder img {
+                    transform: scale(1.06);
                 }
                 .team-card h3 {
                     color: var(--primary);
-                    font-size: 1.2rem;
+                    font-size: 1.25rem;
                     margin-bottom: 0.5rem;
+                    font-weight: 700;
                 }
                 .team-role {
                     color: var(--secondary);
                     font-weight: 600;
                     font-size: 0.9rem;
-                    letter-spacing: 1px;
+                    letter-spacing: 0.5px;
                 }
 
                 .members-list-section {
                     background: transparent;
-                    padding: 3rem;
+                    padding: 3.5rem 3rem;
                     border-radius: var(--radius-xl);
                     border: 1px dashed var(--outline-variant);
                 }
                 .members-grid {
                     display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                    gap: 1.5rem;
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                    gap: 1.25rem;
                     margin-top: 3rem;
                 }
                 .member-item {
                     display: flex;
                     align-items: center;
-                    gap: 10px;
-                    font-size: 1.1rem;
+                    gap: 12px;
+                    font-size: 1.05rem;
                     color: var(--primary);
                     font-weight: 500;
+                    background: var(--surface-container);
+                    padding: 0.75rem 1rem;
+                    border-radius: var(--radius-md);
+                    border: 1px solid var(--outline-variant);
+                    transition: var(--transition);
+                }
+                .member-item:hover {
+                    border-color: var(--secondary);
+                    transform: translateY(-2px);
+                    background: var(--surface-lowest);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                }
+                .member-avatar {
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 50%;
+                    overflow: hidden;
+                    flex-shrink: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: rgba(30, 81, 40, 0.08);
+                    color: var(--secondary);
+                    border: 2px solid #ffffff;
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+                    transition: var(--transition);
+                }
+                .member-item:hover .member-avatar {
+                    border-color: var(--secondary);
+                    transform: scale(1.08);
+                }
+                .member-avatar img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center top;
                 }
                 @media (max-width: 600px) {
                     .team-section { padding: 3rem 1.5rem; }
