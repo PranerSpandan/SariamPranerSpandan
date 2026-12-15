@@ -23,6 +23,7 @@ const BottomBar = () => {
                         <li><Link to="/about">About Our NGO</Link></li>
                         <li><Link to="/work">Fields & Sectors</Link></li>
                         <li><Link to="/join">Join the Movement</Link></li>
+                        <li><Link to="/nature-study-camp-registration">Nature Camp 2027</Link></li>
                         <li><Link to="/contact">Contact Us</Link></li>
                     </ul>
                 </div>

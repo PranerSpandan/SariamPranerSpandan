@@ -53,6 +53,11 @@ const Work = () => {
                         <div className="sector-icon">{sector.icon}</div>
                         <h2>{sector.title}</h2>
                         <p>{sector.desc}</p>
+                        {sector.title === "Environmental Education" && (
+                            <Link to="/nature-study-camp-registration" className="sector-link">
+                                Register for Nature Study Camp 2027 →
+                            </Link>
+                        )}
                     </div>
                 ))}
             </div>
@@ -140,6 +145,18 @@ const Work = () => {
                     color: var(--text-secondary);
                     line-height: 1.8;
                     font-size: 1.1rem;
+                }
+                .sector-link {
+                    display: inline-block;
+                    margin-top: 1.4rem;
+                    color: var(--secondary);
+                    font-weight: 700;
+                    font-size: 0.98rem;
+                    transition: var(--transition);
+                }
+                .sector-link:hover {
+                    color: var(--primary);
+                    transform: translateX(4px);
                 }
             `}</style>
         </main>

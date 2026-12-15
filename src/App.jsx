@@ -13,6 +13,7 @@ import Contact from './Pages/Contact'
 import Support from './Pages/Support'
 import Privacy from './Pages/Privacy'
 import Terms from './Pages/Terms'
+import CampRegistration from './Pages/CampRegistration'
 
 // Sentry test button
 const ErrorButton = () => {
@@ -61,6 +62,7 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/work" element={<Work />} />
           <Route path="/join" element={<Join />} />
+          <Route path="/nature-study-camp-registration" element={<CampRegistration />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/support" element={<Support />} />
           <Route path="/privacy" element={<Privacy />} />

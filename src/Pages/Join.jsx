@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import MovingIcon from '../Components/MovingIcon'
 
 const Join = () => {
@@ -45,6 +46,19 @@ const Join = () => {
                 <p className="page-subtitle">
                     Whether you are an individual wanting to get your hands in the dirt, or an organization looking to partner for a greener tomorrow, there is a place for you here.
                 </p>
+            </div>
+
+            <div className="camp-callout">
+                <div className="camp-callout-content">
+                    <span className="camp-callout-kicker">Upcoming Event · 12 January 2027</span>
+                    <h2>Nature Study Camp 2027 — Student Onboarding</h2>
+                    <p>
+                        Register students of Classes VI–XII for our upcoming camp at Eco-Tourism Ground / Deoniapara, Bodagaunj, Jalpaiguri. Registration closes 31 December 2026.
+                    </p>
+                </div>
+                <Link to="/nature-study-camp-registration" className="btn-primary camp-callout-btn">
+                    Register a Student →
+                </Link>
             </div>
 
             <div className="form-wrapper">
@@ -188,6 +202,53 @@ const Join = () => {
                     margin: 1.5rem auto 0;
                 }
                 .text-leaf { color: var(--secondary); }
+
+                .camp-callout {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 2rem;
+                    flex-wrap: wrap;
+                    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+                    color: white;
+                    border-radius: var(--radius-xl);
+                    padding: 2.25rem 2.5rem;
+                    margin-bottom: 2.5rem;
+                    box-shadow: 0 24px 48px rgba(1, 58, 19, 0.14);
+                }
+                .camp-callout-content {
+                    flex: 1;
+                    min-width: 260px;
+                }
+                .camp-callout-kicker {
+                    display: inline-block;
+                    font-size: 0.75rem;
+                    font-weight: 700;
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    color: rgba(215, 244, 210, 0.9);
+                    margin-bottom: 0.45rem;
+                }
+                .camp-callout h2 {
+                    color: white;
+                    font-size: 1.55rem;
+                    margin-bottom: 0.5rem;
+                }
+                .camp-callout p {
+                    color: rgba(255, 255, 255, 0.85);
+                    font-size: 0.98rem;
+                    line-height: 1.65;
+                    margin: 0;
+                }
+                .camp-callout-btn {
+                    background: white;
+                    color: var(--primary);
+                    white-space: nowrap;
+                    flex-shrink: 0;
+                }
+                .camp-callout-btn:hover {
+                    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+                }
                 
                 .form-wrapper {
                     background: var(--surface-container);

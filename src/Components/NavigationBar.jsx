@@ -12,6 +12,7 @@ const NavigationBar = () => {
         '/about': useRef(null),
         '/work': useRef(null),
         '/join': useRef(null),
+        '/nature-study-camp-registration': useRef(null),
         '/contact': useRef(null)
     };
 
@@ -50,6 +51,7 @@ const NavigationBar = () => {
                     <li ref={navRefs['/about']}><NavLink to="/about" className="nav-item" onClick={() => setIsMenuOpen(false)}>About</NavLink></li>
                     <li ref={navRefs['/work']}><NavLink to="/work" className="nav-item" onClick={() => setIsMenuOpen(false)}>Work</NavLink></li>
                     <li ref={navRefs['/join']}><NavLink to="/join" className="nav-item" onClick={() => setIsMenuOpen(false)}>Join</NavLink></li>
+                    <li ref={navRefs['/nature-study-camp-registration']}><NavLink to="/nature-study-camp-registration" className="nav-item" onClick={() => setIsMenuOpen(false)}>Camp 2027</NavLink></li>
                     <li ref={navRefs['/contact']}><NavLink to="/contact" className="nav-item" onClick={() => setIsMenuOpen(false)}>Contact</NavLink></li>
                     <li className="mobile-cta">
                          <Link to="/support" className="btn-support-animated" onClick={() => setIsMenuOpen(false)}>
@@ -120,11 +122,12 @@ const NavigationBar = () => {
                     color: var(--text-secondary);
                     transition: var(--transition);
                     text-decoration: none;
-                    padding: 0.6rem 1.4rem;
+                    padding: 0.6rem 1.15rem;
                     border-radius: 100px;
                     display: block;
                     position: relative;
                     z-index: 1;
+                    white-space: nowrap;
                 }
                 .nav-item:hover {
                     color: var(--primary);
@@ -160,9 +163,13 @@ const NavigationBar = () => {
                     border-radius: 2px;
                 }
 
-                @media (max-width: 1100px) {
+                @media (max-width: 1180px) {
                     .nav-links {
-                        gap: 1.5rem;
+                        gap: 0.5rem;
+                    }
+                    .nav-item {
+                        padding: 0.55rem 0.9rem;
+                        font-size: 0.95rem;
                     }
                 }
 
@@ -185,15 +192,15 @@ const NavigationBar = () => {
                     }
                     .nav-links {
                         flex-direction: column;
-                        gap: 3rem;
+                        gap: 1.5rem;
                     }
                     .nav-indicator {
                         display: none; /* Liquid drop only for desktop row layout */
                     }
                     .nav-item {
-                        font-size: 2rem;
+                        font-size: 1.65rem;
                         font-weight: 700;
-                        padding: 1rem 2.5rem;
+                        padding: 0.75rem 2rem;
                     }
                     .nav-item.active {
                         background: rgba(37, 108, 44, 0.08);
