@@ -36,7 +36,7 @@
   font-size: 1.15rem;
   color: var(--text-secondary);
   line-height: 1.85;
-  max-width: 660px;
+  max-width: 680px;
   margin: 1.5rem auto 0;
 }
 
@@ -228,12 +228,25 @@
   grid-column: 1 / -1;
 }
 
-.camp-field label {
-  display: block;
+.camp-field label,
+.camp-field-label-text {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
   font-weight: 600;
   color: var(--primary);
   margin-bottom: 0.5rem;
   font-size: 0.94rem;
+}
+
+.camp-age-tag {
+  background: rgba(37, 108, 44, 0.12);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 100px;
 }
 
 .camp-field b,
@@ -257,7 +270,7 @@
 
 .camp-field textarea {
   resize: vertical;
-  min-height: 100px;
+  min-height: 92px;
 }
 
 .camp-field input:focus,
@@ -273,6 +286,43 @@
   margin-top: 0.4rem;
   color: var(--text-secondary);
   font-size: 0.8rem;
+}
+
+/* Food preference radio pills */
+.camp-radio-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.camp-radio-pill {
+  flex: 1;
+  min-width: 180px;
+  display: flex !important;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 0 !important;
+  border-radius: var(--radius-md);
+  background: var(--bg-main);
+  border: 1.5px solid rgba(65, 73, 64, 0.22);
+  cursor: pointer;
+  font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+  transition: var(--transition);
+}
+
+.camp-radio-pill input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.camp-radio-pill.active {
+  background: rgba(37, 108, 44, 0.1);
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 2px rgba(37, 108, 44, 0.12);
 }
 
 .camp-section-divider {
@@ -300,6 +350,240 @@
   line-height: 1.6;
 }
 
+/* Where to Pay Card */
+.camp-payment-box {
+  background: var(--bg-main);
+  border: 1px solid rgba(37, 108, 44, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  margin-bottom: 1.65rem;
+}
+
+.camp-payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.35rem;
+}
+
+.camp-payment-header h3 {
+  color: var(--primary);
+  font-size: 1.28rem;
+  margin-top: 0.25rem;
+}
+
+.camp-payment-header p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-top: 0.4rem;
+  max-width: 560px;
+}
+
+.camp-fee-badge {
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 150px;
+}
+
+.camp-fee-badge small {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: rgba(215, 244, 210, 0.88);
+}
+
+.camp-fee-badge strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.camp-fee-badge span {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.camp-bank-grid {
+  background: var(--surface-lowest);
+  border: 1px dashed rgba(65, 73, 64, 0.25);
+  border-radius: var(--radius-md);
+  padding: 0.35rem 1.15rem;
+}
+
+.camp-bank-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.camp-bank-row:last-child {
+  border-bottom: none;
+}
+
+.camp-bank-row span {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.camp-bank-row strong {
+  color: var(--primary);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.camp-mono {
+  font-family: monospace;
+  letter-spacing: 0.03em;
+}
+
+.camp-copy-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.camp-copy-btn {
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  border: 1px solid rgba(37, 108, 44, 0.35);
+  background: rgba(37, 108, 44, 0.08);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.camp-copy-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.camp-coordinators {
+  margin-top: 1.15rem;
+}
+
+.camp-coordinators-title {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.55rem;
+}
+
+.camp-coordinators-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.camp-coordinator-chip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-container);
+  border: 1px solid rgba(65, 73, 64, 0.16);
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+  transition: var(--transition);
+}
+
+.camp-coordinator-chip:hover {
+  color: var(--primary);
+  border-color: var(--secondary);
+}
+
+/* Screenshot Upload */
+.camp-upload-box {
+  background: var(--bg-main);
+  border: 1.5px dashed rgba(37, 108, 44, 0.35);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+.camp-file-input {
+  background: var(--surface-lowest) !important;
+  padding: 0.75rem !important;
+  cursor: pointer;
+}
+
+.camp-upload-hint {
+  margin-top: 0.65rem;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.camp-screenshot-preview {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.camp-screenshot-preview img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(65, 73, 64, 0.25);
+  background: #fff;
+}
+
+.camp-screenshot-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.camp-screenshot-meta strong {
+  color: var(--primary);
+  font-size: 0.92rem;
+  word-break: break-all;
+}
+
+.camp-screenshot-meta span {
+  color: var(--secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.camp-remove-btn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  border: 1px solid rgba(180, 59, 42, 0.35);
+  background: #fff5f2;
+  color: #8a2c1e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.camp-file-error {
+  margin-top: 0.6rem;
+  color: #b43b2a;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Consent */
 .camp-consent-box {
   background: var(--bg-main);
   border: 1px solid rgba(37, 108, 44, 0.2);
@@ -310,9 +594,19 @@
 .camp-consent-box p {
   font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
   color: var(--text-primary);
-  font-size: 0.98rem;
+  font-size: 0.97rem;
   line-height: 1.9;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.camp-consent-en {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.9rem !important;
+  line-height: 1.7 !important;
+  color: var(--text-secondary) !important;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(65, 73, 64, 0.18);
+  margin-bottom: 1.1rem !important;
 }
 
 .camp-check {
@@ -509,10 +803,6 @@
   text-decoration: underline;
 }
 
-.camp-hidden-frame {
-  display: none;
-}
-
 @media (max-width: 780px) {
   .camp-page {
     padding: 8.5rem 5% 6rem;
@@ -521,6 +811,11 @@
   .camp-facts-grid,
   .camp-grid {
     grid-template-columns: 1fr;
+  }
+
+  .camp-fee-badge {
+    align-items: flex-start;
+    width: 100%;
   }
 
   .camp-form-heading,

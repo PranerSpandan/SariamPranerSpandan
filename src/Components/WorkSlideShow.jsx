@@ -41,7 +41,7 @@ const WorkSlideShow = () => {
 
                     <Link to="/nature-study-camp-registration" className="hero-camp-banner">
                         <span className="camp-dot" aria-hidden="true"></span>
-                        <span><strong>Nature Study Camp 2027</strong> · 12 Jan · Student Onboarding Open</span>
+                        <span><strong>Nature Study Camp 2027</strong> · 11–13 Jan · Student Onboarding Open</span>
                         <span className="camp-arrow">→</span>
                     </Link>
                 </div>

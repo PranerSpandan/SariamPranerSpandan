@@ -50,7 +50,7 @@ const Join = () => {
 
             <div className="camp-callout">
                 <div className="camp-callout-content">
-                    <span className="camp-callout-kicker">Upcoming Event · 12 January 2027</span>
+                    <span className="camp-callout-kicker">Upcoming Event · 11–13 January 2027 (3 Days, 2-Night Stay)</span>
                     <h2>Nature Study Camp 2027 — Student Onboarding</h2>
                     <p>
                         Register students of Classes VI–XII for our upcoming camp at Eco-Tourism Ground / Deoniapara, Bodagaunj, Jalpaiguri. Registration closes 31 December 2026.
