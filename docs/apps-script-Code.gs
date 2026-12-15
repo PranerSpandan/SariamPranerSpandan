@@ -30,7 +30,7 @@ const CONFIG = {
 const HEADERS = [
   'Timestamp', 'Registration ID', 'Status',
   'Student Name', 'Date of Birth', 'Age', 'Class', 'School',
-  'Gender (optional)', 'Food Preference', 'Blood Group (optional)', 'Residential Address',
+  'Gender', 'Food Preference', 'Blood Group (optional)', 'Residential Address',
   'Guardian Name', 'Relationship',
   'Guardian Mobile', 'Alternate Mobile', 'Email (optional)',
   'Medical Conditions / Allergies', 'Medicines / Notes',
@@ -174,6 +174,7 @@ function validate_(p) {
     ['dob', 'Date of birth'],
     ['studentClass', 'Class'],
     ['school', 'School'],
+    ['gender', 'Gender'],
     ['foodPreference', 'Food preference'],
     ['address', 'Residential address'],
     ['guardianName', 'Guardian name'],
@@ -203,6 +204,9 @@ function validate_(p) {
   }
   if (['VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'].indexOf(String(p.studentClass)) === -1) {
     throw new Error('The camp is open to students of Classes VI to XII.');
+  }
+  if (['Female', 'Male'].indexOf(String(p.gender)) === -1) {
+    throw new Error('Please select Male or Female for gender.');
   }
   if (['Veg', 'Non-Veg'].indexOf(String(p.foodPreference)) === -1) {
     throw new Error('Please select a valid food preference (Veg or Non-Veg).');

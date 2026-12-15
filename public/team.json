@@ -1,14 +1,14 @@
 {
     "governingBody": [
         {
-            "name": "Mrs. Moumita Sarkar",
+            "name": "Mr. Sudip Dutta",
             "role": "President",
-            "photo": "/team/moumita-sarkar.jpg"
+            "photo": "/team/sudip-dutta.jpg"
         },
         {
-            "name": "Mr. Sudip Dutta",
+            "name": "Mr. Dipankar Roy",
             "role": "Vice President",
-            "photo": "/team/sudip-dutta.jpg"
+            "photo": "/team/dipankar-roy.jpg"
         },
         {
             "name": "Mr. Bubun Ghosh",
@@ -26,52 +26,57 @@
             "photo": "/team/suchitra-mallick.jpg"
         },
         {
-            "name": "Mrs. Tulshi Roy",
+            "name": "Mr. Hiranmay Barman",
             "role": "Assistant Treasurer",
-            "photo": "/team/tulshi-roy.jpg"
+            "photo": "/team/hiranmay-barman.jpg"
         },
         {
-            "name": "Mr. Abhinendu Roy",
+            "name": "Mr. Rajbir Singh",
             "role": "Executive Member",
-            "photo": "/team/abhinendu-roy.jpg"
+            "photo": "/team/rajbir-singh.jpg"
+        },
+        {
+            "name" : "Mr. Shishadry Majumder",
+            "role" : "Executive Member",
+            "photo" : "/team/shishadri-majumdar.jpg"
         }
     ],
     "generalMembers": [
         {
-            "name": "Ms. Payel Sarkar",
-            "photo": "/team/payel-sarkar.jpg"
+            "name": "Ms. Payel Roy",
+            "photo": "/team/payel-roy.jpg"
         },
         {
-            "name": "Mr. Bishal Barman",
-            "photo": "/team/bishal-barman.jpg"
+            "name": "Mr. Priya Das",
+            "photo": "/team/priya-das.jpg"
         },
         {
-            "name": "Mr. Dipankar Das",
-            "photo": "/team/dipankar-das.jpg"
+            "name": "Mr. Neha Das",
+            "photo": "/team/neha-das.jpg"
         },
         {
             "name": "Mr. Souvik Debnath",
             "photo": "/team/souvik-debnath.jpg"
         },
         {
-            "name": "Mr. Rajbir Singh",
-            "photo": "/team/rajbir-singh.jpg"
+            "name": "Mr. Sukhbir Singh",
+            "photo": "/team/sukhbir-singh.jpg"
         },
         {
             "name": "Ms. Aridra Sarkar",
             "photo": "/team/aridra-sarkar.jpg"
         },
         {
-            "name": "Mr. Balbir Singh",
-            "photo": "/team/balbir-singh.jpg"
+            "name": "Mr. Ranbir Singh",
+            "photo": "/team/ranbir-singh.jpg"
         },
         {
-            "name": "Ms. Neha Das",
-            "photo": "/team/neha-das.jpg"
+            "name": "Ms. Saraswati Das",
+            "photo": "/team/saraswati-das.jpg"
         },
         {
-            "name": "Mr. Shishadri Majumdar",
-            "photo": "/team/shishadri-majumdar.jpg"
+            "name": "Mr. Pariamal Das",
+            "photo": "/team/pariamal-das.jpg"
         }
     ]
 }

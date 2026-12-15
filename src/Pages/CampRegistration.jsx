@@ -7,7 +7,7 @@ const DEFAULT_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbxLhvWlLFIzzIpvlPQMccP1sNIA-KGkUmBlhqiuofv1EeUqf_D1yBtuiFpYxpjvUwJZDA/exec";
 
 const SCRIPT_URL = (import.meta.env.VITE_SCRIPT_URL || DEFAULT_SCRIPT_URL).trim();
-const connected = SCRIPT_URL.startsWith("https://script.google.com/");
+const connected = SCRIPT_URL.startsWith("https://script.google.com/macros/library/d/1IdYo8rjRWPxdeBQnLGmAIkARh28sjCr0qliTkzfW6jxlDOCLybPF20XY/1");
 
 const CLASSES = ["VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-", "Not known"];
